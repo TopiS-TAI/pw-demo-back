@@ -6,10 +6,19 @@ import sqlite3
 db = sqlite3.connect('todos.db')
 cur = db.cursor()
 
-class Todo(BaseModel):
+class TodoBase(BaseModel):
     title: str
     description: str
     due: str
+
+class Todo(TodoBase):
+    id: int
+
+class TodoRead(TodoBase):
+    id: int
+
+class TodoCreate(TodoBase):
+    pass
 
 class ResponseMessage(BaseModel):
     message: str
@@ -23,7 +32,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get("/todos/", response_model=list[Todo], operation_id="getTodos")
+@app.get("/todos/", response_model=list[TodoRead], operation_id="getTodos")
 async def get_users():
     res = cur.execute('SELECT * FROM todos;')
     data = res.fetchall()
@@ -32,7 +41,7 @@ async def get_users():
     return todos
 
 @app.post("/todo/", response_model=ResponseMessage, operation_id="createTodo")
-async def create_todo(todo: Todo):
+async def create_todo(todo: TodoCreate):
     cur.execute('INSERT INTO todos (title, description, due) VALUES (?, ?, ?);', (todo.title, todo.description, todo.due))
     db.commit()
     id = cur.lastrowid
