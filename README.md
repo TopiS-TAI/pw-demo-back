@@ -19,3 +19,8 @@ Luo tapahtuman bodyssä olevan JSON-datan perusteella
 
 ### DELETE /todo/
 Poistaa tapahtuman kyselyparametrissa id olevan tunnisteen perusteella
+
+## Docker
+```
+docker compose up
+```
