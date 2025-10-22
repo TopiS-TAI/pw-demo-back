@@ -10,7 +10,6 @@ class TodoBase(BaseModel):
     title: str
     description: str
     due: str
-
 class Todo(TodoBase):
     id: int
 
