@@ -1,0 +1,7 @@
+name: todos
+services:
+  backend:
+    image: taitopi/todos-backend
+    build: .
+    ports:
+      - "8000:8000"
