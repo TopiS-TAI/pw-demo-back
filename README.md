@@ -18,7 +18,7 @@ Palauttaa muistilistan tapahtumat
 Luo tapahtuman bodyssä olevan JSON-datan perusteella
 
 ### DELETE /todo/
-Poistaa tapahtuman kyselyparametrissa id olevan tunnisteen perusteella
+Poistaa tapahtuman kyselyparametrissa ```id``` olevan tunnisteen perusteella
 
 ## Docker
 ```
